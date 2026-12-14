@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дмитрий Нифонтов – сайты для малого бизнеса</title>
-<meta name="description" content="Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.">
+<meta name="description" content="Рад, что вы заглянули! Соберу готовое демо вашего сайта ещё до разговора: посмотрите спокойно, а потом решите, подходит ли вам.">
 <meta property="og:title" content="Дмитрий Нифонтов – сайты для малого бизнеса">
-<meta property="og:description" content="Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.">
+<meta property="og:description" content="Рад, что вы заглянули! Соберу готовое демо вашего сайта ещё до разговора: посмотрите спокойно, а потом решите, подходит ли вам.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/case-otecnicon-sketch-github-io-test-site-nastya-desktop.webp">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
 <style>
 /* Витрина веб-мастера. Палитра задаётся тремя переменными в :root – их меняет сборка (vitrina.mjs). */
 :root{
-  --accent:#2F54EB; --ink:#14151A; --soft:#F1F3FA;
-  --paper:#FFFFFF; --line:#E7E8EE; --ink-2:#5B5D68; --ink-3:#8E909A;
-  --display:"Unbounded",system-ui,sans-serif; --body:"Golos Text",system-ui,sans-serif;
+  --accent:#17795A; --ink:#173D2B; --soft:#DBEEDD;
+  --paper:#ECF7EC; --line:#C6E1CA; --ink-2:#3D6650; --ink-3:#61806D;
+  --display:"Comfortaa",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
   --r:22px;
 }
 *{box-sizing:border-box}
@@ -32,7 +32,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin:0}
 
 /* шапка */
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top{position:sticky;top:0;z-index:10;background:rgba(236,247,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 .top.scrolled{border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--display);text-decoration:none}
@@ -214,9 +214,9 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   const ava = D.photo ? `<img src="${esc(D.photo)}" alt="">` : `<b>${esc(init)}</b>`;
 
   $('brandInit').textContent = init; $('brandName').textContent = D.name;
-  $('hello').innerHTML = `${ava}<span>Привет, я ${esc(first)}</span>`;
+  $('hello').innerHTML = `${ava}<span>Здравствуйте! Я ${esc(first)} 👋</span>`;
   $('h1').innerHTML = D.h1 || `Сайты для малого бизнеса${D.city ? ` в <em>${esc(D.cityIn || D.city)}</em>` : ''}`;
-  $('lead').textContent = D.lead || 'Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.';
+  $('lead').textContent = D.lead || 'Рад, что вы заглянули! Соберу готовое демо вашего сайта ещё до разговора: посмотрите спокойно, а потом решите, подходит ли вам.';
   $('chatAva').innerHTML = ava; $('chatName').textContent = D.name;
   $('bubble').textContent = D.message;
   $('foot').textContent = `© ${new Date().getFullYear()} ${D.name}${D.city ? ', ' + D.city : ''}`;
