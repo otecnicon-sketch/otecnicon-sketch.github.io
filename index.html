@@ -65,6 +65,11 @@ h1 em{font-style:normal;color:var(--accent)}
 .phone .screen img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform;animation:scrollshot var(--dur,22s) ease-in-out infinite alternate;animation-play-state:paused}
 .phone.live .screen img{animation-play-state:running}
 .phone .notch{position:absolute;top:calc(var(--pw,250px) * .055);left:50%;transform:translateX(-50%);width:28%;height:calc(var(--pw,250px) * .06);background:#0E0F13;border-radius:999px;z-index:2}
+/* живая тень: мягкое зелёное свечение под телефоном, слегка дышит */
+.phone .screen{position:relative;z-index:1}
+.phone::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-20%;height:22%;border-radius:50%;background:radial-gradient(60% 60% at 50% 50%,rgba(23,61,43,.42),rgba(23,61,43,0) 74%);filter:blur(14px);z-index:0;pointer-events:none;opacity:.7;animation:poleg 7s ease-in-out infinite}
+@keyframes poleg{0%,100%{opacity:.55;transform:translateY(0) scale(1)}50%{opacity:.95;transform:translateY(6px) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.phone::after{animation:none;opacity:.7}}
 @keyframes scrollshot{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(var(--shift,-70%))}}
 @media (prefers-reduced-motion:reduce){.phone .screen img{animation:none}}
 .fan{position:relative;height:clamp(440px,52vw,600px)}
@@ -147,7 +152,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-size:15px;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;max-width:calc(100% - 32px);visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(40px) scale(.985);transition:opacity .75s ease,transform .9s cubic-bezier(.16,.84,.28,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
